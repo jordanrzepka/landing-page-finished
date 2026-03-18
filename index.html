@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The UNIMATIC Core — 6-Day Email Course</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --unimatic-black: #000000;
+            --unimatic-dark-grey: #1e1e1e;
+            --unimatic-mid-grey: #333333;
+            --unimatic-lume: #c1ff3d; /* Acid Green */
+            --unimatic-off-white: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--unimatic-dark-grey);
+            color: var(--unimatic-off-white);
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'DM Mono', monospace; }
+        .bebas { font-family: 'Bebas Neue', sans-serif; }
+        .lume-text { color: var(--unimatic-lume); }
+        .lume-bg { background-color: var(--unimatic-lume); }
+
+        /* ── NOISE OVERLAY ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.3;
+        }
+
+        /* ── GRID BACKGROUND ── */
+        .hero-bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(193, 255, 61, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(193, 255, 61, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── TICKER ANIMATION ── */
+        .ticker {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            background: var(--unimatic-black);
+        }
+
+        .ticker-inner {
+            display: inline-flex;
+            animation: ticker-move 30s linear infinite;
+        }
+
+        .ticker-item {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            color: #888;
+            text-transform: uppercase;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-item span {
+            color: var(--unimatic-lume);
+            margin: 0 10px;
+        }
+
+        @keyframes ticker-move {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ── TYPOGRAPHY ── */
+        .title-branded {
+            font-size: clamp(60px, 12vw, 130px);
+            line-height: 0.85;
+            letter-spacing: 0.02em;
+            color: white;
+        }
+        .title-branded span {
+            color: var(--unimatic-lume);
+        }
+
+        .card-hover:hover {
+            border-color: var(--unimatic-lume);
+            background-color: var(--unimatic-mid-grey);
+            transition: all 0.3s ease;
+        }
+
+        .input-focus-lume:focus {
+            border-color: var(--unimatic-lume) !important;
+        }
+
+        /* Day 6 Special Styling */
+        .bonus-card {
+            border: 2px solid var(--unimatic-lume) !important;
+            box-shadow: 0 0 20px rgba(193, 255, 61, 0.1);
+            position: relative;
+            background: black !important;
+        }
+        
+        .bonus-card:hover {
+            box-shadow: 0 0 30px rgba(193, 255, 61, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .bonus-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--unimatic-lume);
+            color: black;
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 4px 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="border-b border-white/10 py-6 px-6 md:px-12 flex justify-between items-center sticky top-0 bg-[#1e1e1e]/90 backdrop-blur-md z-50">
+        <div class="bebas font-bold tracking-widest text-2xl text-white">UNIMATIC<span class="lume-text ml-1">CORE</span></div>
+        <div class="hidden md:flex space-x-8 text-[11px] mono uppercase tracking-widest font-medium items-center">
+            <a href="#philosophy" class="hover:text-white transition">Philosophy</a>
+            <a href="#curriculum" class="hover:text-white transition">Six Days</a>
+            <a href="#signup" class="lume-bg text-black px-4 py-2 rounded-sm font-bold hover:opacity-90 transition">Join the Lab</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-24 px-6 md:px-12 border-b border-white/10 overflow-hidden text-center">
+        <div class="hero-bg-grid"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10 flex flex-col items-center">
+            <p class="mono text-white uppercase tracking-[0.4em] text-[15px] mb-12 font-bold flex items-center gap-6">
+                <span class="w-16 h-px bg-white/40"></span> Free Educational Email Series <span class="w-16 h-px bg-white/40"></span>
+            </p>
+            
+            <h1 class="bebas title-branded mb-10 uppercase">
+                The <span>UNIMATIC</span> Core
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-300 font-light mb-12 max-w-2xl leading-relaxed">
+                A six-day deep dive into the philosophy, design discipline, and Italian spirit that sits underneath the UNIMATIC dial.
+            </p>
+
+            <!-- Centered Form / CTA -->
+            <div class="flex flex-col gap-3 w-full max-w-md mb-16">
+                <div class="flex flex-col md:flex-row shadow-2xl">
+                    <input type="email" placeholder="your@email.com" class="bg-black/60 border border-white/20 px-6 py-4 flex-grow focus:outline-none input-focus-lume mono text-sm text-white">
+                    <a href="#signup" class="lume-bg text-black font-bold py-4 px-10 bebas tracking-widest text-xl hover:brightness-110 transition whitespace-nowrap">
+                        Start the course
+                    </a>
+                </div>
+                <p class="mono text-[10px] text-gray-500 uppercase tracking-widest">One email per day. No marketing fluff.</p>
+            </div>
+            
+            <p class="mono text-gray-500 uppercase tracking-[0.4em] text-[10px] mt-4">Continuous Watchmaking Research Lab — Milan, Italy</p>
+        </div>
+    </header>
+
+    <!-- Ticker Section -->
+    <div class="ticker">
+        <div class="ticker-inner">
+            <span class="ticker-item">Continuous Research Lab <span>—</span></span>
+            <span class="ticker-item">No Marketing Fluff <span>—</span></span>
+            <span class="ticker-item">Six Days Free <span>—</span></span>
+            <span class="ticker-item">Milan-Based Lab <span>—</span></span>
+            <span class="ticker-item">Design by Removal <span>—</span></span>
+            <!-- Duplicated for seamless loop -->
+            <span class="ticker-item">Continuous Research Lab <span>—</span></span>
+            <span class="ticker-item">No Marketing Fluff <span>—</span></span>
+            <span class="ticker-item">Six Days Free <span>—</span></span>
+            <span class="ticker-item">Milan-Based Lab <span>—</span></span>
+            <span class="ticker-item">Design by Removal <span>—</span></span>
+        </div>
+    </div>
+
+    <!-- The Problem (Day 0 Core) -->
+    <section id="philosophy" class="py-32 px-6 md:px-12 bg-[#1e1e1e]">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <span class="mono text-sm lume-text font-bold uppercase tracking-widest">The Core Problem</span>
+                <h2 class="text-5xl md:text-7xl bebas text-white leading-[0.9] tracking-tight">Noise Pretends <br>to Be Meaning</h2>
+                <div class="space-y-6 text-white text-lg md:text-xl leading-relaxed font-light">
+                    <p>
+                        Most brands use limited drops and collaborations to create hype. UNIMATIC is different. We reach you through presence—a choice of restraint that speaks louder than a marketing budget.
+                    </p>
+                    <p>
+                        We don't call ourselves a brand. We call ourselves a "Continuous watchmaking research lab." A brand asks "What will sell?" A lab asks "What do we want to explore next?"
+                    </p>
+                </div>
+                <p class="text-white text-xl md:text-2xl font-light italic border-l-4 border-[#c1ff3d] pl-8 py-2">
+                    "Feeling doesn't come from features. It comes from restraint."
+                </p>
+            </div>
+            
+            <!-- Optimized Philosophy Box -->
+            <div class="flex flex-col items-center justify-center py-24 px-8 border border-white/5 rounded-sm bg-black/20">
+                <div class="w-28 h-28 mb-12 text-white">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="4"/>
+                        <circle cx="50" cy="50" r="10" fill="currentColor"/>
+                    </svg>
+                </div>
+                
+                <div class="text-center space-y-6">
+                    <div class="bebas text-6xl text-white tracking-[0.1em] uppercase">Optimized for Presence</div>
+                    <div class="w-20 h-px bg-lume-text/40 mx-auto"></div>
+                    <p class="mono text-[14px] lume-text uppercase tracking-[0.4em] font-bold">Continuous Watchmaking Research Lab</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section id="curriculum" class="py-32 px-6 md:px-12 bg-[#333333] border-y border-white/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-4">
+                <div>
+                    <h2 class="text-5xl bebas mb-4 text-white tracking-wide uppercase">The Syllabus</h2>
+                    <p class="text-lume mono uppercase tracking-[0.3em] text-xs font-bold">6 Lessons in Conviction</p>
+                </div>
+                <div class="text-gray-300 mono text-[11px] uppercase tracking-widest max-w-xs">
+                    One email per day. No selling. Just the philosophy.
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-1">
+                <!-- Day 1 -->
+                <div class="p-10 bg-[#1e1e1e] border border-white/5 card-hover group transition-all duration-500">
+                    <span class="mono text-[14px] lume-text mb-6 block uppercase font-bold tracking-widest">Day 01</span>
+                    <h3 class="bebas text-3xl mb-4 text-white tracking-wide uppercase">The Years Before the Brand</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed font-light">The origin story: from a decade-long obsession by two industrial designers to a cold email that changed everything.</p>
+                </div>
+                <!-- Day 2 -->
+                <div class="p-10 bg-[#1e1e1e] border border-white/5 card-hover group transition-all duration-500">
+                    <span class="mono text-[14px] lume-text mb-6 block uppercase font-bold tracking-widest">Day 02</span>
+                    <h3 class="bebas text-3xl mb-4 text-white tracking-wide uppercase">Design by Removal</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed font-light">Why we strip decoration to find the absolute minimum required to fulfill a watch's purpose.</p>
+                </div>
+                <!-- Day 3 -->
+                <div class="p-10 bg-[#1e1e1e] border border-white/5 card-hover group transition-all duration-500">
+                    <span class="mono text-[14px] lume-text mb-6 block uppercase font-bold tracking-widest">Day 03</span>
+                    <h3 class="bebas text-3xl mb-4 text-white tracking-wide uppercase">Beyond the Spec Sheet</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed font-light">Why technical specs mean nothing if the watch doesn't feel right on your wrist after 30 days of living with it.</p>
+                </div>
+                <!-- Day 4 -->
+                <div class="p-10 bg-[#1e1e1e] border border-white/5 card-hover group transition-all duration-500">
+                    <span class="mono text-[14px] lume-text mb-6 block uppercase font-bold tracking-widest">Day 04</span>
+                    <h3 class="bebas text-3xl mb-4 text-white tracking-wide uppercase">Made in Italy by Belief</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed font-light">Why "Made in Italy" is a statement of design philosophy, prioritizing how an object ages over where it's assembled.</p>
+                </div>
+                <!-- Day 5 -->
+                <div class="p-10 bg-[#1e1e1e] border border-white/5 card-hover group transition-all duration-500">
+                    <span class="mono text-[14px] lume-text mb-6 block uppercase font-bold tracking-widest">Day 05</span>
+                    <h3 class="bebas text-3xl mb-4 text-white tracking-wide uppercase">The Quiet Collector's Club</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed font-light">A community built on shared taste and quiet discovery rather than loud logos or manufactured hype.</p>
+                </div>
+                <!-- Day 6 - Bonus (Glow + Badge) -->
+                <div class="p-10 bonus-card transition-all duration-500">
+                    <div class="bonus-tag">Bonus</div>
+                    <span class="mono text-[14px] lume-text mb-6 block uppercase font-bold tracking-widest">Day 06</span>
+                    <h3 class="bebas text-3xl mb-4 text-white tracking-wide uppercase">The First Time You Wear It</h3>
+                    <p class="text-white text-sm leading-relaxed font-light">Real proof. What happens when the philosophy finally meets the wearer and becomes a daily companion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section id="signup" class="py-40 px-6 md:px-12 bg-[#1e1e1e] relative overflow-hidden">
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <p class="mono lume-text text-[11px] uppercase tracking-[0.4em] mb-6 font-bold">Ready to Start</p>
+            <h2 class="bebas text-6xl md:text-8xl mb-8 text-white leading-none uppercase">Understand <br>something deeper.</h2>
+            <p class="text-gray-300 mb-12 text-lg font-light">Enter your email to begin <span class="mono italic text-lume">The UNIMATIC Core</span>. The rest is up to you.</p>
+            
+            <form class="flex flex-col md:flex-row gap-0 max-w-md mx-auto" onsubmit="event.preventDefault(); document.getElementById('success-msg').classList.remove('hidden');">
+                <input type="email" placeholder="email@example.com" class="bg-black/40 border border-white/20 px-6 py-4 flex-grow text-white focus:outline-none input-focus-lume mono text-sm" required>
+                <button type="submit" class="lume-bg text-black font-bold py-4 px-10 bebas text-xl tracking-widest hover:brightness-110 transition">
+                    Start the course
+                </button>
+            </form>
+            <p id="success-msg" class="hidden mt-6 lume-text mono text-xs uppercase tracking-widest">Welcome to the Lab. Day 01 arrives tomorrow.</p>
+        </div>
+        
+        <!-- Large Background Text -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.02] pointer-events-none select-none">
+            <span class="bebas text-[300px] text-white uppercase">UNIMATIC</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-6 md:px-12 border-t border-white/10 bg-black text-center">
+        <div class="bebas text-3xl text-white mb-6 tracking-widest uppercase">UNIMATIC</div>
+        <p class="mono text-gray-600 text-[10px] uppercase tracking-[0.3em]">© 2026 UNIMATIC — Continuous Watchmaking Research Lab</p>
+    </footer>
+
+</body>
+</html>
